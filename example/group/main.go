@@ -18,7 +18,7 @@ func main() {
 		Help:  `Lorem ipsum dolor sit amet amet sit todor...`,
 
 		Flags: []*cli.Flag{
-			&cli.Flag{
+			{
 				Name:  "separator",
 				Short: "s",
 				Usage: `--separator="."`,
@@ -27,7 +27,7 @@ func main() {
 		},
 
 		Examples: []*cli.Example{
-			&cli.Example{
+			{
 				Usecase:     `-s . "google" "com"`,
 				Description: `Results in "google.com"`,
 			},
@@ -42,10 +42,10 @@ func main() {
 		Usage: `[-s=] "a few" distinct strings`,
 		Help:  `Lorem ipsum dolor sit amet amet sit todor...`,
 
-		Division: "join",
+		Division: "-- join --",
 
 		Flags: []*cli.Flag{
-			&cli.Flag{
+			{
 				Name:  "separator",
 				Short: "s",
 				Usage: `--separator="."`,
@@ -54,7 +54,7 @@ func main() {
 		},
 
 		Examples: []*cli.Example{
-			&cli.Example{
+			{
 				Usecase:     `-s . "google" "com"`,
 				Description: `Results in "google.com"`,
 			},
@@ -70,7 +70,7 @@ func main() {
 		Help:  `Lorem ipsum dolor sit amet amet sit todor...`,
 
 		Flags: []*cli.Flag{
-			&cli.Flag{
+			{
 				Name:  "separator",
 				Short: "s",
 				Usage: `--separator="."`,
@@ -79,7 +79,7 @@ func main() {
 		},
 
 		Examples: []*cli.Example{
-			&cli.Example{
+			{
 				Usecase:     `-s . "google" "com"`,
 				Description: `Results in "google.com"`,
 			},
@@ -95,17 +95,17 @@ func main() {
 	demo.Run()
 }
 
-// Handler accepts a cli.Args object and returns an exitcode integer.
+// Handler accepts a cli.Context object and returns an exitcode integer.
 func Example_handler(args *cli.Args) int {
-	name, ok := args.Get("name")
-	if !ok {
-		fmt.Println("name not specified")
+	if ok := args.Has("separator"); ok {
+		// argument `separator` parsed
+		fmt.Println(args.String("separator"))
+
+	} else {
+		fmt.Println("separator not specified")
 
 		return 1
 	}
-
-	// argument `name` parsed
-	fmt.Println(name)
 
 	return 0
 }

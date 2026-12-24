@@ -19,7 +19,7 @@ func main() {
 		Help:  `Lorem ipsum dolor sit amet amet sit todor...`,
 
 		Flags: []*cli.Flag{
-			&cli.Flag{
+			{
 				Name:  "separator",
 				Short: "s",
 				Usage: `--separator="."`,
@@ -28,7 +28,7 @@ func main() {
 		},
 
 		Examples: []*cli.Example{
-			&cli.Example{
+			{
 				Usecase:     `-s . "google" "com"`,
 				Description: `Results in "google.com"`,
 			},
@@ -36,13 +36,13 @@ func main() {
 
 		Handle: func(args *cli.Args) int {
 			var separator string
-			if sep, ok := args.Get("separator"); ok {
-				separator = sep
+			if ok := args.Has("separator"); ok {
+				separator = args.String("separator")
 			}
 
 			parts := strings.Split(separator, " ")
 			if len(parts) > 1 {
-				fmt.Println(strings.Join(parts[1:len(parts)], parts[0]))
+				fmt.Println(strings.Join(parts[1:], parts[0]))
 			} else if len(parts) == 0 {
 				fmt.Println(parts[0])
 			}
@@ -53,18 +53,4 @@ func main() {
 
 	//demo.AddCommand(joinCmd)
 	demo.Run()
-}
-
-// Handler accepts a cli.Args object and returns an exitcode integer.
-func Example_handler(args *cli.Args) int {
-	name, ok := args.Get("name")
-	if !ok {
-		fmt.Println("name not specified")
-
-		return 1
-	}
-
-	// argument `name` parsed
-	fmt.Println(name)
-	return 0
 }

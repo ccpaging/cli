@@ -69,13 +69,13 @@ func (cmd *Command) AddExample(newExample *Example) {
 }
 
 // Run executes a command handler and returns corresponding exitcode.
-func (cmd Command) Run(a *App) (exitCode int) {
+func (cmd *Command) Run(a *App) (exitCode int) {
 	arguments := os.Args[1:]
 	if len(arguments) > 0 && !strings.HasPrefix(arguments[0], "-") {
 		// skip subcommand
 		arguments = os.Args[2:]
 	}
-	args, err := newArgs(a, cmd.Flags, arguments)
+	args, err := newArgs(a, cmd, arguments)
 	if err != nil {
 		a.printerr(err)
 		os.Exit(1)

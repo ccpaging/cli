@@ -19,7 +19,7 @@ func main() {
 		Help:  `Lorem ipsum dolor sit amet amet sit todor...`,
 
 		Flags: []*cli.Flag{
-			&cli.Flag{
+			{
 				Name:  "separator",
 				Short: "s",
 				Usage: `--separator="."`,
@@ -28,27 +28,13 @@ func main() {
 		},
 
 		Examples: []*cli.Example{
-			&cli.Example{
+			{
 				Usecase:     `-s . "google" "com"`,
 				Description: `Results in "google.com"`,
 			},
 		},
 
-		Handle: func(args *cli.Args) int {
-			var separator string
-			if sep, ok := args.Get("separator"); ok {
-				separator = sep
-			}
-
-			parts := strings.Split(separator, " ")
-			if len(parts) > 1 {
-				fmt.Println(strings.Join(parts[1:len(parts)], parts[0]))
-			} else if len(parts) == 1 {
-				fmt.Println(parts[0])
-			}
-
-			return 0
-		},
+		Handle: Example_handler,
 	}
 
 	demo.AddCommand(joinCmd)
@@ -57,15 +43,17 @@ func main() {
 
 // Handler accepts a cli.Args object and returns an exitcode integer.
 func Example_handler(args *cli.Args) int {
-	name, ok := args.Get("name")
-	if !ok {
-		fmt.Println("name not specified")
-
-		return 1
+	var separator string
+	if ok := args.Has("separator"); ok {
+		separator = args.String("separator")
 	}
 
-	// argument `name` parsed
-	fmt.Println(name)
+	parts := strings.Split(separator, " ")
+	if len(parts) > 1 {
+		fmt.Println(strings.Join(parts[1:], parts[0]))
+	} else if len(parts) == 1 {
+		fmt.Println(parts[0])
+	}
 
 	return 0
 }

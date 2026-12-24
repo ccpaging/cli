@@ -11,7 +11,7 @@ so-called topics (some sort of Wiki entries for CLI). You can define some
 annotated use cases of some command that would get displayed in the
 help section of corresponding command also.
 
-##### Why creating another CLI?
+## Why creating another CLI?
 I didn't like existing solutions (e.g. codegangsta/cli | spf13/cobra) either for
 bloated codebase (I dislike the huge complex libraries) or poor output
 style / API. This project is just an another view on the subject, it has
@@ -72,13 +72,13 @@ joinCmd := cli.Command{
 		},
 	},
 
-	Handle: func(args cli.Args) int {
+	Handle: func(ctx cli.Context) int {
 		var separator string
-		if sep, ok := args.Get("separator"); ok {
+		if sep, ok := ctx.Get("separator"); ok {
 			separator = sep
 		}
 
-		fmt.Println(strings.Join(args.Args, separator))
+		fmt.Println(strings.Join(ctx.Args, separator))
 
 		return 0
 	},
@@ -89,3 +89,8 @@ demo.Run()
 ```
 
 Have fun!
+
+## Thanks
+
+<https://github.com/tucnak/climax/>
+

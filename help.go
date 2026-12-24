@@ -59,13 +59,13 @@ func templated(canvas string, data interface{}) string {
 	output := b.String()
 
 	// TODO: Fix this nasty workaround for templating ASAP!
-	output = strings.Replace(output, "\n\n\n", "", -1)
+	output = strings.ReplaceAll(output, "\n\n\n", "")
 
 	return output
 }
 
 func alignMultilineHelp(text string) string {
-	return strings.Replace(text, "\n", "\n\t\t", -1)
+	return strings.ReplaceAll(text, "\n", "\n\t\t")
 }
 
 func commandUsage(command *Command) string {

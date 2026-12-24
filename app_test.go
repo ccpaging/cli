@@ -17,6 +17,24 @@ func setArguments(args ...string) {
 	os.Args = append([]string{"test"}, args...)
 }
 
+func mustPanic(t *testing.T, text string, fn func()) {
+	defer func() {
+		state := recover()
+		if state == nil {
+			t.Errorf(`case "%s" didn't panic`, text)
+		}
+	}()
+
+	fn()
+}
+
+func TestNewApp(t *testing.T) {
+	a := NewApp("smth")
+	if a.Name != "smth" {
+		t.Errorf("actual app name (%s) doesn't match passed (smth)", a.Name)
+	}
+}
+
 func TestRun_Bare(t *testing.T) {
 	mustPanic(t, "no shell args", func() {
 		os.Args = []string{}
