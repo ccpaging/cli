@@ -108,6 +108,9 @@ func flagUsage(flag *Flag, tiny bool) string {
 }
 
 func (a *App) globalHelp() string {
+	if a.Root != nil {
+		return a.commandHelp(a.Root)
+	}
 	return templated(globalHelpTemplate, struct {
 		*App
 	}{
